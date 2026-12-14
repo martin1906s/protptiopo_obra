@@ -51,7 +51,7 @@
       <ul class="profiles">
         @for (p of profiles; track p.id; let i = $index) {
           <li class="enter" [style.animation-delay.ms]="300 + i * 50">
-            <button type="button" class="profile" (click)="pick(p)">
+            <button type="button" class="profile" [class.selected]="user() === p.id" (click)="pick(p)">
               <app-brick class="blk" [color]="p.color" [w]="28" [h]="18" />
               <span class="txt">
                 <strong>{{ p.name }}</strong>

@@ -67,6 +67,7 @@
   transition: background-color 200ms var(--ease), transform 160ms var(--ease);
 }
 .profile:hover { background: #FFFFFF; transform: translateX(4px); box-shadow: 0 10px 24px -16px rgba(28, 27, 25, .35); }
+.profile.selected { background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--ink); }
 .profile:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .profile:active { transform: scale(.985); }
 .blk { flex: none; }
