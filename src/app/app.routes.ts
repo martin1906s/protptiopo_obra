@@ -49,6 +49,7 @@ export const routes: Routes = [
       page('reportes', 'reportes', () => import('./pages/reportes').then(m => m.ReportesPage), 'Reportes'),
       page('ajustes', 'ajustes', () => import('./pages/ajustes').then(m => m.AjustesPage), 'Ajustes'),
       page('mi-jornada', 'mi-jornada', () => import('./pages/mi-jornada').then(m => m.MiJornadaPage), 'Mi jornada'),
+      page('mi-obra', 'mi-obra', () => import('./pages/mi-obra').then(m => m.MiObraPage), 'Mi vivienda'),
       { path: 'sin-acceso', loadComponent: () => import('./pages/no-access').then(m => m.NoAccessPage), title: 'Sin acceso · Obra' },
     ],
   },

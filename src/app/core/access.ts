@@ -2,7 +2,7 @@
 
 export type ScreenKey =
   | 'panorama' | 'obras' | 'personal' | 'epp' | 'bodega' | 'compras'
-  | 'costos' | 'compradores' | 'reportes' | 'ajustes' | 'mi-jornada';
+  | 'costos' | 'compradores' | 'reportes' | 'ajustes' | 'mi-jornada' | 'mi-obra';
 
 export interface ScreenDef { key: ScreenKey; label: string; route: string; icon: string }
 
@@ -18,6 +18,7 @@ export const SCREENS: ScreenDef[] = [
   { key: 'reportes', label: 'Reportes', route: '/reportes', icon: 'doc' },
   { key: 'ajustes', label: 'Ajustes', route: '/ajustes', icon: 'gear' },
   { key: 'mi-jornada', label: 'Mi jornada', route: '/mi-jornada', icon: 'clock' },
+  { key: 'mi-obra', label: 'Mi vivienda', route: '/mi-obra', icon: 'home' },
 ];
 
 export interface Profile {
@@ -68,6 +69,11 @@ export const PROFILES: Profile[] = [
     id: 'trabajador', name: 'Trabajador', description: 'Marcación de llegada y su propia asistencia', color: 'red',
     screens: ['mi-jornada'],
     projects: ['PA'], money: false,
+  },
+  {
+    id: 'cliente', name: 'Cliente comprador', description: 'Fotos de avance de su vivienda y estado de pagos', color: 'blue',
+    screens: ['mi-obra'],
+    projects: ['PA'], money: true,
   },
 ];
 

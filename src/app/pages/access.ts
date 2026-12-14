@@ -31,12 +31,14 @@ export class AccessPage {
   protected error = signal('');
   protected showPass = signal(false);
 
-  /** Rellena usuario y contraseña con el perfil elegido y desplaza el formulario a la vista. */
+  /** Rellena usuario y contraseña con el perfil elegido y enfoca el botón Entrar. */
   protected pick(p: Profile) {
     this.user.set(p.id);
     this.pass.set(DEMO_PASSWORD);
     this.error.set('');
-    document.getElementById('login-title')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const goBtn = document.querySelector<HTMLButtonElement>('.go');
+    goBtn?.scrollIntoView({ block: 'center' });
+    goBtn?.focus();
   }
 
   protected submit(e: Event) {

@@ -254,6 +254,10 @@ import { IsoScene } from '../shared/iso-scene';
                     <option [value]="s.name">{{ s.name }}</option>
                   }
                 </select>
+                <label class="btn" style="cursor: pointer;">
+                  <span>{{ evImageName() ? evImageName() : 'Adjuntar foto' }}</span>
+                  <input type="file" accept="image/*" (change)="onEvidenceFile($event)" hidden>
+                </label>
                 <button type="submit" class="btn btn-primary">Subir evidencia</button>
               </form>
 
@@ -261,7 +265,11 @@ import { IsoScene } from '../shared/iso-scene';
                 @for (ev of p.evidences; track ev.id) {
                   <div class="ev-card">
                     <div class="ev-thumb">
-                      <app-brick [color]="ev.color" [w]="64" [h]="22" />
+                      @if (ev.imageData) {
+                        <img [src]="ev.imageData" [alt]="ev.title" class="ev-img" />
+                      } @else {
+                        <app-brick [color]="ev.color" [w]="64" [h]="22" />
+                      }
                     </div>
                     <div class="ev-info">
                       <strong>{{ ev.title }}</strong>
@@ -350,16 +358,17 @@ import { IsoScene } from '../shared/iso-scene';
     .rep-meta { font-size: 12px; color: var(--ink-2); }
     .rep-inc { font-size: 12.5px; color: #961E18; background: var(--red-soft); padding: 6px 10px; border-radius: 6px; }
 
-    .ev-form { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 10px; }
+    .ev-form { display: grid; grid-template-columns: 1.4fr 1fr auto auto; gap: 10px; }
     .ev-card {
       display: flex; gap: 14px; align-items: center;
       padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-alt);
     }
     .ev-thumb {
-      width: 82px; height: 64px; flex: none;
+      width: 92px; height: 70px; flex: none; overflow: hidden;
       display: grid; place-items: center;
       background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
     }
+    .ev-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ev-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
     .ev-info span { color: var(--ink-2); font-size: 12px; }
 
@@ -410,6 +419,8 @@ export class ObraDetailPage {
   };
   protected evTitle = '';
   protected evStage = '';
+  protected evImageData = signal<string | undefined>(undefined);
+  protected evImageName = signal<string>('');
 
   constructor() {
     const firstStage = this.project()?.stages[0]?.name ?? '';
@@ -443,12 +454,39 @@ export class ObraDetailPage {
     this.reportForm.incident = '';
   }
 
+  protected onEvidenceFile(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.evImageName.set(file.name.slice(0, 18));
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        this.evImageData.set(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  }
+
   protected saveEvidence() {
     const p = this.project();
     if (!p || !this.evTitle.trim()) return;
     const colors: EvidenceItem['color'][] = ['blue', 'green', 'yellow', 'red'];
     const c = colors[p.evidences.length % colors.length];
-    this.store.addEvidence(p.id, this.evTitle, this.evStage || p.stages[0]?.name || 'General', c);
+    this.store.addEvidence(p.id, this.evTitle, this.evStage || p.stages[0]?.name || 'General', c, this.evImageData());
     this.evTitle = '';
+    this.evImageData.set(undefined);
+    this.evImageName.set('');
   }
 }

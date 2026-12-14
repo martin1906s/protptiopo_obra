@@ -320,6 +320,7 @@ export const SEED_USERS: AppUser[] = [
   { id: 'US-05', name: 'Gabriela Viteri', email: 'talento@constructora.ec', profileId: 'personal', active: true },
   { id: 'US-06', name: 'Sofía Mendoza', email: 'cobros@constructora.ec', profileId: 'cobros', active: true },
   { id: 'US-07', name: 'Segundo Quillupangui', email: 'segundo@constructora.ec', profileId: 'trabajador', active: true },
+  { id: 'US-08', name: 'Verónica Salazar', email: 'v.salazar@correo.ec', profileId: 'cliente', active: true },
 ];
 
 export const SEED_ACTIVITY: ActivityLog[] = [

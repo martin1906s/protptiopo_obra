@@ -323,7 +323,7 @@ export class Store {
     this.toast.show('Parte diario guardado y obra actualizada');
   }
 
-  addEvidence(projectId: string, title: string, stage: string, color: EvidenceItem['color']) {
+  addEvidence(projectId: string, title: string, stage: string, color: EvidenceItem['color'], imageData?: string) {
     const item: EvidenceItem = {
       id: `EV-${Date.now().toString().slice(-4)}`,
       projectId,
@@ -333,6 +333,7 @@ export class Store {
       author: this.actorName(),
       driveStatus: 'Enlazado',
       color,
+      imageData,
     };
     this.projects.update(list => {
       const next = list.map(p => p.id === projectId ? { ...p, evidences: [item, ...p.evidences] } : p);

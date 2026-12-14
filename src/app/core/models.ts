@@ -50,6 +50,7 @@ export interface EvidenceItem {
   author: string;
   driveStatus: 'Enlazado' | 'Pendiente';
   color: 'red' | 'blue' | 'green' | 'yellow';
+  imageData?: string;
 }
 
 export interface ProjectBudget {
