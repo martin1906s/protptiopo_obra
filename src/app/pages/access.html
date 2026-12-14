@@ -1,0 +1,66 @@
+<app-monument-scene />
+
+<main class="access">
+  <section class="hero">
+    <p class="eyebrow">Gestión integral de obra</p>
+    <h1>Obra</h1>
+    <p class="lead">Todas sus obras, en un solo lugar.</p>
+    <app-blueprint class="plan" />
+  </section>
+
+  <section class="choose" aria-labelledby="login-title">
+    <div class="panel">
+      <h2 id="login-title">Iniciar sesión</h2>
+
+      <form class="login" (submit)="submit($event)" novalidate>
+        <label class="field">
+          <span>Usuario</span>
+          <input
+            class="input"
+            name="usuario"
+            autocomplete="username"
+            [value]="user()"
+            (input)="user.set($any($event.target).value)"
+            placeholder="gerencia" />
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <span class="pass">
+            <input
+              class="input"
+              name="clave"
+              autocomplete="current-password"
+              [type]="showPass() ? 'text' : 'password'"
+              [value]="pass()"
+              (input)="pass.set($any($event.target).value)" />
+            <button type="button" class="peek" (click)="showPass.set(!showPass())">
+              {{ showPass() ? 'Ocultar' : 'Ver' }}
+            </button>
+          </span>
+        </label>
+
+        @if (error()) {
+          <p class="err" role="alert">{{ error() }}</p>
+        }
+
+        <button type="submit" class="go">Entrar</button>
+      </form>
+
+      <p class="hint">Perfiles de acceso</p>
+      <ul class="profiles">
+        @for (p of profiles; track p.id; let i = $index) {
+          <li class="enter" [style.animation-delay.ms]="300 + i * 50">
+            <button type="button" class="profile" (click)="pick(p)">
+              <app-brick class="blk" [color]="p.color" [w]="28" [h]="18" />
+              <span class="txt">
+                <strong>{{ p.name }}</strong>
+                <span>{{ p.description }}</span>
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</main>

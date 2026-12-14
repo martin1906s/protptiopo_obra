@@ -1,0 +1,42 @@
+# Compilación y caché Angular
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/.angular/cache
+
+# Dependencias Node
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Entorno y despliegue
+.env
+.env.*
+/.netlify
+
+# IDEs y editores
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pruebas y cobertura
+/coverage
+/playwright-report
+/test-results

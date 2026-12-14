@@ -1,0 +1,98 @@
+<div class="frame" [class.collapsed]="collapsed()" [class.menu-open]="menuOpen()">
+  <aside class="side" aria-label="Navegación principal">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <i class="b r"></i><i class="b y"></i><i class="b bl"></i>
+      </span>
+      <span class="name">Obra</span>
+    </div>
+
+    <nav>
+      @for (s of items(); track s.key) {
+        <a [routerLink]="s.route" routerLinkActive="on" (click)="menuOpen.set(false)" [title]="s.label">
+          <svg class="ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            @switch (s.icon) {
+              @case ('grid') {
+                <rect x="2.5" y="2.5" width="5" height="5" rx="1" />
+                <rect x="10.5" y="2.5" width="5" height="5" rx="1" />
+                <rect x="2.5" y="10.5" width="5" height="5" rx="1" />
+                <rect x="10.5" y="10.5" width="5" height="5" rx="1" />
+              }
+              @case ('building') {
+                <rect x="3" y="2.5" width="12" height="13" rx="1.2" />
+                <path d="M6.5 6h1.5M10 6h1.5M6.5 9.5h1.5M10 9.5h1.5M8 15.5v-3h2v3" />
+              }
+              @case ('people') {
+                <circle cx="7" cy="6" r="2.4" />
+                <path d="M2.5 14.5c.6-2.2 2.2-3.3 4.5-3.3s3.9 1.1 4.5 3.3" />
+                <circle cx="13" cy="6.8" r="1.8" />
+                <path d="M12.5 11.4c1.6.2 2.7 1.2 3.2 3.1" />
+              }
+              @case ('shield') {
+                <path d="M9 2.2 14.8 4.4v4.4c0 3.6-2.4 5.9-5.8 7-3.4-1.1-5.8-3.4-5.8-7V4.4L9 2.2Z" />
+              }
+              @case ('box') {
+                <path d="M9 2.2 15.2 5.6v6.8L9 15.8l-6.2-3.4V5.6L9 2.2Z" />
+                <path d="M2.8 5.6 9 9l6.2-3.4M9 9v6.8" />
+              }
+              @case ('cart') {
+                <path d="M2.5 3.5h2.2l1.6 7.5h7.6l1.5-5.3H5.5" />
+                <circle cx="7.5" cy="14.2" r="1.2" />
+                <circle cx="13" cy="14.2" r="1.2" />
+              }
+              @case ('chart') {
+                <path d="M3 14.5h12" />
+                <rect x="4" y="9" width="2.5" height="5.5" rx=".5" />
+                <rect x="8" y="6" width="2.5" height="8.5" rx=".5" />
+                <rect x="12" y="3.5" width="2.5" height="11" rx=".5" />
+              }
+              @case ('key') {
+                <circle cx="6.2" cy="9" r="3.2" />
+                <path d="M9.4 9H15.5M13 9v2.4M15.2 9v1.8" />
+              }
+              @case ('doc') {
+                <path d="M4.5 2.5h6.2l3 3v10h-9.2v-13Z" />
+                <path d="M7 9h4.2M7 12h4.2" />
+              }
+              @case ('gear') {
+                <circle cx="9" cy="9" r="2.6" />
+                <path d="M9 2.5v1.8M9 13.7v1.8M2.5 9h1.8M13.7 9h1.8M4.4 4.4l1.3 1.3M12.3 12.3l1.3 1.3M13.6 4.4l-1.3 1.3M5.7 12.3l-1.3 1.3" />
+              }
+              @default {
+                <circle cx="9" cy="9" r="6" />
+                <path d="M9 5.5V9l2.4 1.6" />
+              }
+            }
+          </svg>
+          <span class="label">{{ s.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="side-foot">
+      <div class="who">
+        <span class="chip {{ profileColor() }}" aria-hidden="true"></span>
+        <div class="who-text">
+          <strong>{{ session.profile()?.name }}</strong>
+        </div>
+      </div>
+      <button type="button" class="ghost" (click)="logout()">Cambiar perfil</button>
+      <button type="button" class="toggle" (click)="toggle()" [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Contraer menú'">
+        {{ collapsed() ? '›' : '‹' }}
+      </button>
+    </div>
+  </aside>
+
+  <button type="button" class="scrim" aria-label="Cerrar menú" (click)="menuOpen.set(false)"></button>
+
+  <div class="main">
+    <header class="top">
+      <button type="button" class="menu-btn" (click)="menuOpen.set(!menuOpen())" aria-label="Abrir menú">☰</button>
+      <span class="top-brand">Obra</span>
+      <span class="top-profile">{{ session.profile()?.name }}</span>
+    </header>
+    <main class="page">
+      <router-outlet />
+    </main>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+.frame {
+  --side: 232px;
+  display: grid;
+  grid-template-columns: var(--side) 1fr;
+  min-height: 100vh;
+  transition: grid-template-columns .24s var(--ease);
+}
+.frame.collapsed { --side: 68px; }
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 12px 24px; white-space: nowrap; }
+.mark { position: relative; width: 26px; height: 22px; flex: none; }
+.b { position: absolute; width: 12px; height: 10px; border-radius: 2px; }
+.b.r { left: 0; top: 0; background: var(--red); }
+.b.y { left: 14px; top: 0; background: var(--yellow); }
+.b.bl { left: 0; top: 12px; background: var(--blue); width: 26px; }
+.name { font-family: var(--font-title); font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+
+nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+nav a {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 40px; padding: 8px 12px; border-radius: 8px;
+  text-decoration: none; color: var(--ink-2); white-space: nowrap;
+  font-weight: 500; font-size: 13.5px;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+}
+nav a:hover { background: var(--bg); color: var(--ink); }
+nav a:active { transform: scale(.98); }
+nav a.on { background: var(--ink); color: #FFFFFF; }
+.ic { width: 17px; height: 17px; flex: none; }
+nav a.on .ic { color: var(--yellow); }
+
+.side-foot { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.who { display: flex; align-items: center; gap: 10px; padding: 4px 8px; white-space: nowrap; }
+.chip { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.chip.red { background: var(--red); }
+.chip.blue { background: var(--blue); }
+.chip.green { background: var(--green); }
+.chip.yellow { background: var(--yellow); }
+.who-text { font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.ghost { background: none; border: 0; text-align: left; color: var(--ink-2); padding: 6px 8px; border-radius: 6px; white-space: nowrap; font-size: 13px; }
+.ghost:hover { color: var(--ink); background: var(--bg); }
+.toggle { background: var(--bg); border: 0; border-radius: 6px; height: 32px; width: 100%; font-size: 16px; }
+.toggle:hover { background: var(--line); }
+
+.frame.collapsed .label,
+.frame.collapsed .who-text,
+.frame.collapsed .ghost,
+.frame.collapsed .name { display: none; }
+.frame.collapsed .brand { justify-content: center; padding-inline: 0; }
+.frame.collapsed nav a { justify-content: center; padding-inline: 0; }
+
+.main { min-width: 0; }
+.top { display: none; }
+.page { padding: clamp(16px, 2.2vw, 32px) clamp(16px, 2.6vw, 40px) clamp(32px, 4vw, 48px); max-width: 1280px; }
+
+.scrim { display: none; }
+
+@media (max-width: 860px) {
+  .frame, .frame.collapsed { grid-template-columns: 1fr; }
+  .side {
+    position: fixed; z-index: 40; left: 0; top: 0; width: 252px;
+    transform: translateX(-100%); transition: transform .26s var(--ease);
+  }
+  .frame.menu-open .side { transform: none; }
+  .frame.collapsed .label, .frame.collapsed .who-text, .frame.collapsed .ghost, .frame.collapsed .name { display: revert; }
+  .frame.collapsed nav a { justify-content: flex-start; padding-inline: 12px; }
+  .frame.collapsed .brand { justify-content: flex-start; padding-inline: 12px; }
+  .top {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: var(--surface);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .top-brand { font-family: var(--font-title); font-size: 20px; font-weight: 500; }
+  .top-profile { margin-left: auto; font-size: 12px; color: var(--ink-2); }
+  .menu-btn { background: var(--bg); border: 0; border-radius: 8px; height: 36px; width: 40px; font-size: 16px; }
+  .frame.menu-open .scrim {
+    display: block; position: fixed; inset: 0; z-index: 30; background: rgba(28, 27, 25, .24); border: 0;
+  }
+  .page { padding: 16px 16px 32px; }
+}

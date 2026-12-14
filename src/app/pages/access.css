@@ -1,0 +1,124 @@
+.access {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  pointer-events: none;
+}
+.access > * { pointer-events: auto; }
+
+.hero { align-self: start; padding-top: 6vh; }
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.hero h1 {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: clamp(56px, 9vw, 112px);
+  line-height: .95;
+  letter-spacing: -.03em;
+  margin: 0 0 12px;
+}
+.lead { color: var(--ink-2); font-size: 17px; margin: 0; max-width: 360px; }
+
+.access .panel {
+  width: 100%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: 0 24px 60px -28px rgba(28, 27, 25, .28);
+}
+.choose h2 {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.15;
+  margin: 2px 4px 16px;
+}
+
+.profiles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.enter { animation: accessIn 380ms var(--ease) both; }
+.profile {
+  width: 100%;
+  min-height: 64px;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease), transform 160ms var(--ease);
+}
+.profile:hover { background: #FFFFFF; transform: translateX(4px); box-shadow: 0 10px 24px -16px rgba(28, 27, 25, .35); }
+.profile:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.profile:active { transform: scale(.985); }
+.blk { flex: none; }
+.txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.txt strong { font-weight: 600; font-size: 15px; }
+.txt span { color: var(--ink-2); font-size: 13px; }
+.arrow { color: var(--ink-2); font-size: 16px; transition: transform 200ms var(--ease); }
+.profile:hover .arrow, .profile:focus-visible .arrow { transform: translateX(3px); color: var(--ink); }
+
+@keyframes accessIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 900px) {
+  .access { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 48px; padding: 48px; }
+  .hero { align-self: start; padding-top: 6vh; }
+  .choose { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
+  .profile, .arrow { transition: none; }
+  .profile:hover, .profile:active { transform: none; }
+}
+
+/* Formulario de acceso */
+.login { display: flex; flex-direction: column; gap: 12px; margin: 0 4px 6px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.field .input { height: 44px; background: var(--surface-alt); font-size: 15px; }
+.pass { position: relative; display: block; }
+.pass .input { padding-right: 64px; }
+.peek {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  height: 32px; padding: 0 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600;
+}
+.peek:hover { color: var(--ink); background: var(--line); }
+.err { margin: 0; color: #961E18; font-size: 13px; font-weight: 500; }
+.go {
+  height: 46px; border: 0; border-radius: 12px;
+  background: var(--ink); color: #FFFFFF; font-size: 15px; font-weight: 600;
+  transition: background-color 180ms var(--ease), transform 120ms var(--ease);
+}
+.go:hover { background: #312F2C; }
+.go:active { transform: scale(.985); }
+.go:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.hint {
+  margin: 20px 4px 8px; font-size: 11px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+.profiles .profile { min-height: 52px; padding: 8px 12px; }
+.profiles .txt strong { font-size: 14px; }
+
+.plan { margin-top: 28px; }
