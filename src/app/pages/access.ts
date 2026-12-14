@@ -29,9 +29,10 @@ export class AccessPage {
   protected error = signal('');
   protected showPass = signal(false);
 
-  /** Rellena el usuario con un perfil (sin iniciar sesión). */
+  /** Rellena usuario y contraseña con el perfil elegido (sin iniciar sesión). */
   protected pick(p: Profile) {
     this.user.set(p.id);
+    this.pass.set(DEMO_PASSWORD);
     this.error.set('');
   }
 
